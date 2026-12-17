@@ -452,7 +452,7 @@ export default function App() {
             </button>
             {typeof window !== 'undefined' && window.location.protocol !== 'file:' && (
               <a
-                href="/chisikchango.html"
+                href="./chisikchango.html"
                 download="치식창고.html"
                 className="text-[#1D4ED8] font-semibold hover:underline"
               >

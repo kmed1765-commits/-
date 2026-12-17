@@ -7,6 +7,7 @@ import {viteSingleFile} from 'vite-plugin-singlefile';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -23,13 +24,18 @@ export default defineConfig(() => {
           }
           const distDir = path.resolve(__dirname, 'dist');
           const distIndex = path.resolve(distDir, 'index.html');
+          const distSingleOut = path.resolve(distDir, 'chisikchango.html');
           const singleHtmlOut = path.resolve(__dirname, 'chisikchango.html');
           if (fs.existsSync(distIndex)) {
             const html = fs
               .readFileSync(distIndex, 'utf-8')
               .replace(/<script type="module" crossorigin>/g, '<script type="module">');
             fs.writeFileSync(distIndex, html, 'utf-8');
+            fs.writeFileSync(distSingleOut, html, 'utf-8');
             fs.writeFileSync(singleHtmlOut, html, 'utf-8');
+          }
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.resolve(distDir, '.nojekyll'), '');
           }
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
